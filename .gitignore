@@ -1,0 +1,24 @@
+# Installed packages and reproducible output
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+share/*.zip
+*.log
+
+# Generated from art/village.py, including Blender's autosaves
+art/Snowfall.blend
+*.blend[0-9]*
+*.blend@
+__pycache__/
+.ruff_cache/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

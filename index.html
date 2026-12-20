@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="转动圣诞雪景球，滑进冰场送礼和拾星，写下祝福并保存一张竖版贺卡。" />
+    <meta name="theme-color" content="#071827" />
+    <link rel="icon" href="/snow.svg" />
+    <link rel="preload" href="/title.ttf" as="font" type="font/ttf" crossorigin />
+    <title>雪境奇旅 · 圣诞愿望</title>
+  </head>
+  <body data-screen="home">
+    <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="note" viewBox="0 0 24 24">
+        <path d="M9 17V5l11-2v12M9 9l11-2" />
+        <ellipse cx="6" cy="18" rx="3" ry="2.5" />
+        <ellipse cx="17" cy="16" rx="3" ry="2.5" />
+      </symbol>
+      <symbol id="muted" viewBox="0 0 24 24">
+        <path d="m3 3 18 18M9 17v-5m0-8 11-2v12m-6-7 6-1" />
+        <ellipse cx="6" cy="18" rx="3" ry="2.5" />
+        <path d="M18 18a3 2.5 0 0 1-3-3" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></symbol>
+      <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4" /></symbol>
+      <symbol id="controller" viewBox="0 0 24 24">
+        <path
+          d="M9 6h6c3-1 5-.5 6 4l1 6c.6 4.2-2.6 5-4.7 2L15 15H9l-2.4 3C4 21 1.3 20 2 16l1-6c1-4.5 3-5 6-4Z"
+        />
+        <path d="M6 11h4m-2-2v4m7-1h.1m2.7-2h.1" />
+      </symbol>
+      <symbol id="orbit" viewBox="0 0 26 24">
+        <path d="m10 13 3 3-3 3M13 16C-1 16-1 7 13 7s14 7 5 8.7M13 4v6" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 20 20">
+        <path d="M5 3 17 10 5 17Z" stroke-width="3" fill="currentColor" />
+      </symbol>
+      <symbol id="loupe" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6M7 10h6m-3-3v6" />
+      </symbol>
+      <symbol id="card" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="2" />
+        <path d="m3 6 9 7 9-7M3 18l6-7m12 7-6-7" />
+      </symbol>
+      <symbol id="saveIcon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol id="retry" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></symbol>
+      <symbol id="sparkle" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M12 0Q13 11 22 12Q13 13 12 24Q11 13 2 12Q11 11 12 0" />
+      </symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path d="m12 2 3 6.6 7.2.8-5.4 5 1.5 7-6.3-3.6-6.3 3.6 1.5-7-5.4-5 7.2-.8Z" />
+      </symbol>
+    </svg>
+    <div id="setting"></div>
+    <canvas id="world" aria-label="可旋转的立体雪景球"></canvas>
+    <div class="tools">
+      <button id="music" class="round" aria-label="开启音乐" title="开启音乐">
+        <svg><use href="#muted" /></svg>
+      </button>
+      <button id="full" class="round" aria-label="全屏" title="全屏">
+        <svg><use href="#expand" /></svg>
+      </button>
+    </div>
+    <main class="home">
+      <section class="title">
+        <div class="ornament"><i></i><img src="/snow.svg" alt="" /><i></i></div>
+        <h1>雪境奇旅</h1>
+        <svg class="glint g1"><use href="#sparkle" /></svg
+        ><svg class="glint g2"><use href="#sparkle" /></svg
+        ><svg class="glint g3"><use href="#sparkle" /></svg>
+        <div class="english">MERRY CHRISTMAS</div>
+      </section>
+      <div class="actions">
+        <button id="start" class="primary" disabled>
+          <svg><use href="#play" /></svg><span>正在装雪…</span>
+        </button>
+        <div class="secondary">
+          <button class="help flat">
+            <svg><use href="#controller" /></svg>玩法说明
+          </button>
+          <i></i>
+          <button class="picture flat" disabled>
+            <svg><use href="#card" /></svg>圣诞贺卡
+          </button>
+        </div>
+      </div>
+    </main>
+    <div class="hint">
+      <span
+        ><svg><use href="#orbit" /></svg>拖动旋转</span
+      >
+      <i></i>
+      <button id="inspect" disabled>
+        <svg><use href="#loupe" /></svg>放大欣赏
+      </button>
+    </div>
+    <section id="focus" hidden>
+      <div class="tools left">
+        <button id="closeFocus" class="round" aria-label="返回首页">
+          <svg><use href="#back" /></svg>
+        </button>
+      </div>
+      <div class="zoom">
+        <button id="smaller" aria-label="缩小">−</button>
+        <button id="resetZoom" aria-label="恢复正面">回到正面</button>
+        <button id="larger" aria-label="放大">＋</button>
+      </div>
+    </section>
+    <section id="gallery" hidden>
+      <div class="tools left">
+        <button class="round" id="closeCard" aria-label="返回首页" title="返回首页">
+          <svg><use href="#back" /></svg>
+        </button>
+      </div>
+      <div class="greeting">
+        <h2>Merry Christmas</h2>
+        <p>转动雪景球，写下你的祝福</p>
+      </div>
+      <div class="caption">
+        <input
+          id="wish"
+          maxlength="22"
+          aria-label="贺卡祝福语"
+          value="愿你今冬有暖意，岁岁有欢喜"
+          placeholder="写一句圣诞祝福"
+        />
+        <button id="save" class="primary">
+          <svg><use href="#saveIcon" /></svg>保存贺卡
+        </button>
+      </div>
+    </section>
+    <aside class="game" hidden>
+      <div class="tools left">
+        <button id="leave" class="round" aria-label="返回球外" title="返回球外">
+          <svg><use href="#back" /></svg>
+        </button>
+        <button class="help round" aria-label="玩法说明" title="玩法说明">
+          <svg><use href="#controller" /></svg>
+        </button>
+      </div>
+      <section class="hud">
+        <strong id="mode"></strong>
+        <div id="progress"></div>
+        <span id="objective"></span>
+      </section>
+      <div class="pull" hidden aria-hidden="true"></div>
+      <div class="player"><span>拖远加速</span> · 松手滑行 · 反向刹车</div>
+      <div class="stick"><i></i></div>
+      <button class="switch flat"></button>
+    </aside>
+    <dialog id="guide">
+      <button class="round close" aria-label="关闭">
+        <svg><use href="#close" /></svg>
+      </button>
+      <img src="/snow.svg" alt="" />
+      <h2>玩法说明</h2>
+      <p id="inputGuide">拖动鼠标滑行，拖得越远加速越快。也可以点击目标，或按 WASD、方向键。</p>
+      <div class="rules">
+        <h3>当心冰缘</h3>
+        <p>
+          松手会继续滑，反向拖动可以刹车。滑出红灯之间的缺口会落水，随后自动回到中央。分数和手里的礼物会保留，倒计时继续。
+        </p>
+        <h3>圣诞送礼</h3>
+        <p>滑到红色礼盒旁，再把它送到亮起的雪花光圈。送完五份礼物，钟楼就会响起圣诞铃声。</p>
+        <h3>追光拾星</h3>
+        <p>在 45 秒内收集 12 颗金星。点击冰场下方的按钮可以切换玩法。</p>
+      </div>
+      <button class="primary close">知道了</button>
+    </dialog>
+    <dialog id="results">
+      <div class="medals">✦ ✦ ✦</div>
+      <h2></h2>
+      <p></p>
+      <button id="again" class="primary">
+        <svg><use href="#retry" /></svg>再玩一次
+      </button>
+      <button class="flat picture">
+        <svg><use href="#card" /></svg>制作圣诞贺卡</button
+      ><br />
+      <button class="flat switch"></button><button id="exit" class="flat">返回球外</button>
+    </dialog>
+    <div id="saved" role="status" hidden></div>
+    <p id="error" hidden role="alert"></p>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

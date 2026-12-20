@@ -1,0 +1,52 @@
+{
+  "name": "christmas-wishes",
+  "version": "0.2.0",
+  "description": "雪境奇旅 · 圣诞愿望，基于 Three.js 与 Blender 的竖屏单人雪景球游戏",
+  "private": true,
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abaisa/snow_globe_2026.git"
+  },
+  "homepage": "https://github.com/abaisa/snow_globe_2026#readme",
+  "bugs": {
+    "url": "https://github.com/abaisa/snow_globe_2026/issues"
+  },
+  "keywords": [
+    "three.js",
+    "blender",
+    "webgl",
+    "snow-globe"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "build": "vite build && node tools/offline.js",
+    "share": "npm run build && node tools/share.js",
+    "test": "node --test \"tests/*/*.test.js\"",
+    "test:unit": "node --test \"tests/unit/*.test.js\"",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-include=\"src/game/*.js\" --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=95 --test \"tests/unit/*.test.js\"",
+    "test:browser": "node tests/browser/smoke.js",
+    "format": "prettier --write src tests tools art/*.js vite.config.js index.html package.json",
+    "format:check": "prettier --check src tests tools art/*.js vite.config.js index.html package.json",
+    "check": "npm run format:check && npm run test:coverage && npm run test:integration && npm run share",
+    "assets": "node art/build.js",
+    "export": "node art/build.js --export-only",
+    "test:integration": "node --test \"tests/integration/*.test.js\""
+  },
+  "dependencies": {
+    "three": "^0.182.0"
+  },
+  "devDependencies": {
+    "fflate": "0.8.2",
+    "gltfpack": "^1.3.0",
+    "playwright-core": "1.66.1",
+    "prettier": "3.8.1",
+    "rollup": "npm:@rollup/wasm-node@^4.71.1",
+    "vite": "^7.3.8"
+  }
+}
